@@ -272,8 +272,8 @@ export default function EcoImpactPage() {
       ["createdAt", "start", "end", "mode", "distanceKm", "fuelUsedL", "co2Kg", "cost"],
       ...(saved || []).map((s) => [
         s.createdAt?.toDate ? format(s.createdAt.toDate(), "yyyy-MM-dd HH:mm:ss") : "",
-        s.start?.name ?? `${s.start?.lat},${s.start?.lon}` ?? "",
-        s.end?.name ?? `${s.end?.lat},${s.end?.lon}` ?? "",
+        (() => { const p = s.start; return p?.name ?? (p && p.lat != null && p.lon != null ? `${p.lat},${p.lon}` : ""); })(),
+        (() => { const p = s.end; return p?.name ?? (p && p.lat != null && p.lon != null ? `${p.lat},${p.lon}` : ""); })(),
         s.mode ?? "",
         s.distanceKm ?? "",
         s.fuelUsedL ?? "",
